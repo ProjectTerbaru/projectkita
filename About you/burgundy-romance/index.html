@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Burgundy Romance – Our Love Story</title>
+  <meta name="description" content="A timeless romantic journey dedicated to my one and only love.">
+
+  <!-- Google Fonts: Playfair Display (Luxury Serif), Poppins (Modern Sans), Caveat (Romantic Cursive) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <!-- =========================================================================
+       1. BACKGROUND CANVAS (Falling Rose Petals & Floating Gold Stardust)
+       ========================================================================= -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Cursor for Desktop -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-trail"></div>
+  </div>
+
+  <!-- Audio Player (Hidden element + floating luxury control) -->
+  <audio id="bg-audio" preload="auto" loop>
+    <source src="assets/audio/About You - The 1975.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Floating Audio Widget -->
+  <div id="music-widget" class="music-widget" title="Putar / Jeda Musik">
+    <button id="music-toggle" class="music-btn" aria-label="Toggle background music">
+      <div class="vinyl-record" id="vinyl-record">
+        <div class="vinyl-center">❤️</div>
+      </div>
+      <div class="music-bars" id="music-bars">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+      </div>
+    </button>
+    <div class="music-tooltip">
+      <span class="music-title">Our Romantic Melody</span>
+      <span class="music-status" id="music-status-text">Memutar Musik</span>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+  </div>
+
+  <!-- =========================================================================
+       2. OPENING SCREEN (Fullscreen Cinematic Entrance)
+       ========================================================================= -->
+  <section id="opening-screen" class="opening-screen">
+    <div class="opening-backdrop"></div>
+    
+    <!-- Decorative Gold Floating Ornaments -->
+    <div class="opening-ornament ornament-top">✦ &nbsp; ❦ &nbsp; ✦</div>
+
+    <div class="opening-content">
+      <div class="opening-badge">HAPPY 1ST ANNIVERSARY</div>
+      
+      <h1 class="opening-title">
+        A Little World Made <br>
+        <span class="gold-gradient-text">Just For You</span>
+      </h1>
+      
+      <p class="opening-subtitle">
+        "Every moment with you is a beautiful memory."
+      </p>
+
+      <div class="opening-divider">
+        <span class="divider-line"></span>
+        <span class="divider-heart">❦</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <button id="btn-open-surprise" class="btn-surprise" type="button">
+        <span class="btn-shine"></span>
+        <span class="btn-text">OPEN YOUR SURPRISE</span>
+        <span class="btn-heart">❤️</span>
+      </button>
+
+      <p class="opening-hint">Aktifkan suara untuk pengalaman terbaik 🎵</p>
+    </div>
+
+    <div class="opening-ornament ornament-bottom">✦ &nbsp; ❦ &nbsp; ✦</div>
+  </section>
+
+  <!-- =========================================================================
+       3. NAVIGATION BAR
+       ========================================================================= -->
+  <header class="main-header" id="main-header">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <!-- TIPS: Ganti inisial nama Anda dan pasangan di sini -->
+        <span class="logo-initials">R & A</span>
+        <span class="logo-tag">Our Love Story</span>
+      </a>
+
+      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Buka Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#memories" class="nav-link">Memories</a>
+        <a href="#journey" class="nav-link">Our Journey</a>
+        <a href="#letter" class="nav-link">Love Letter</a>
+        <a href="#forever" class="nav-link">Forever Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main id="main-content">
+
+    <!-- =========================================================================
+         4. HERO SECTION
+         ========================================================================= -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-glow"></div>
+
+      <div class="container hero-container">
+        
+        <div class="hero-text-col">
+          <div class="hero-badge reveal-item">
+            <span class="badge-icon">✨</span>
+            <span>CELEBRATING 1 YEAR OF ENDLESS LOVE</span>
+          </div>
+
+          <h1 class="hero-title reveal-item">
+            OUR LOVE <br>
+            <span class="gold-gradient-text italic-font">STORY</span>
+          </h1>
+
+          <p class="hero-quote reveal-item">
+            "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
+          </p>
+
+          <!-- Love Counter (Menghitung hari kebersamaan secara live) -->
+          <div class="love-counter-card reveal-item" id="love-counter-box">
+            <div class="counter-header">
+              <span class="counter-icon">⏳</span>
+              <span class="counter-title">WE HAVE BEEN IN LOVE FOR</span>
+            </div>
+            <div class="counter-grid">
+              <div class="counter-unit">
+                <span class="counter-val" id="count-days">0</span>
+                <span class="counter-label">Days</span>
+              </div>
+              <div class="counter-sep">:</div>
+              <div class="counter-unit">
+                <span class="counter-val" id="count-hours">0</span>
+                <span class="counter-label">Hours</span>
+              </div>
+              <div class="counter-sep">:</div>
+              <div class="counter-unit">
+                <span class="counter-val" id="count-minutes">0</span>
+                <span class="counter-label">Minutes</span>
+              </div>
+              <div class="counter-sep">:</div>
+              <div class="counter-unit">
+                <span class="counter-val" id="count-seconds">0</span>
+                <span class="counter-label">Seconds</span>
+              </div>
+            </div>
+            <div class="counter-footer">...and every single second is a blessing with you.</div>
+          </div>
+
+          <div class="hero-actions reveal-item">
+            <a href="#memories" class="btn-primary">
+              <span>Explore Our Memories</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+            <a href="#letter" class="btn-secondary">
+              <span>Read My Letter</span>
+              <span class="btn-envelope-icon">💌</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-photo-col reveal-item">
+          <div class="hero-frame-wrap">
+            <div class="hero-frame-glow"></div>
+            <div class="hero-frame-border">
+              <!-- Foto Utama Pasangan (Hero Photo) -->
+              <!-- TIPS: Ganti assets/images/hero-couple.jpg dengan foto favorit kalian berdua -->
+              <img 
+                src="assets/images/foto19.jpg" 
+                alt="Our Love Story - Foto Pasangan" 
+                class="hero-photo"
+                id="hero-main-img"
+                loading="eager"
+              >
+              <div class="hero-photo-vignette"></div>
+            </div>
+
+            <!-- Floating luxury tags -->
+            <div class="hero-tag tag-top">
+              <span class="tag-heart">❤️</span>
+              <span>1st Anniversary • Since 2025</span>
+            </div>
+            <div class="hero-tag tag-bottom">
+              <span>My Whole World</span>
+              <span class="tag-star">✦</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <a href="#memories" aria-label="Scroll down">
+          <div class="mouse-icon">
+            <div class="mouse-wheel"></div>
+          </div>
+          <span class="scroll-text">Scroll Down</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         5. OUR MEMORIES (Polaroid Cards Gallery & Fullscreen Lightbox)
+         ========================================================================= -->
+    <section id="memories" class="memories-section section-padding">
+      <div class="container">
+        
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle">MOMENTS FROZEN IN TIME</span>
+          <h2 class="section-title">Our Cherished <span class="gold-gradient-text">Memories</span></h2>
+          <div class="section-ornament">✦ ❦ ✦</div>
+          <p class="section-description">
+            Setiap senyuman, setiap pandangan hangat, dan setiap tawa kecil yang kita bagi bersama tersimpan abadi dalam lembaran kenangan ini. Klik foto untuk melihat lebih dekat.
+          </p>
+        </div>
+
+        <!-- 8 Polaroid Photo Cards (Mudah diganti dengan foto Anda sendiri) -->
+        <div class="polaroid-grid" id="polaroid-grid">
+          
+          <!-- Polaroid Item 1 -->
+          <div class="polaroid-card reveal-item" data-index="0" style="--rotation: -2deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <!-- TIPS: Ganti couple1.jpg dengan fotomu di assets/images/couple1.jpg -->
+              <img src="assets/images/foto06.jpg" alt="First Smile" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">First Smile</h3>
+              <p class="polaroid-text">Senyuman pertamamu yang berhasil meluluhkan seluruh duniaku.</p>
+              <span class="polaroid-date">Momen Manis</span>
+            </div>
+          </div>
+
+          <!-- Polaroid Item 2 -->
+          <div class="polaroid-card reveal-item" data-index="1" style="--rotation: 2.5deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/foto10.jpg" alt="Coffee & Talks" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">Coffee & Talks</h3>
+              <p class="polaroid-text">Berbagi hangatnya kopi dan obrolan yang tak pernah habis.</p>
+              <span class="polaroid-date">Sudut Kafe Favorit</span>
+            </div>
+          </div>
+
+          <!-- Polaroid Item 3 -->
+          <div class="polaroid-card reveal-item" data-index="2" style="--rotation: -1.5deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/foto14.jpg" alt="Sunset Walk" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">Sunset Walk</h3>
+              <p class="polaroid-text">Menatap jingga bersama jemari yang saling menggenggam erat.</p>
+              <span class="polaroid-date">Senja Bersamamu</span>
+            </div>
+          </div>
+
+          <!-- Polaroid Item 4 -->
+          <div class="polaroid-card reveal-item" data-index="3" style="--rotation: 1.8deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/foto21.jpg" alt="Rainy Afternoon" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">After Rainy</h3>
+              <p class="polaroid-text">Saat hujan turun, pelukan dan tawamu adalah tempat berteduh terbaik.</p>
+              <span class="polaroid-date">Malam yang dingin</span>
+            </div>
+          </div>
+
+          <!-- Polaroid Item 5 -->
+          <div class="polaroid-card reveal-item" data-index="4" style="--rotation: -2.2deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/foto20.jpg" alt="Road Trip Adventure" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">Road Trip Adventure</h3>
+              <p class="polaroid-text">Menyusuri jalanan panjang diiringi lagu kita dan senyum manismu.</p>
+              <span class="polaroid-date">Petualangan Berdua</span>
+            </div>
+          </div>
+
+          <!-- Polaroid Item 6 -->
+          <div class="polaroid-card reveal-item" data-index="5" style="--rotation: 2.1deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/foto18.png" alt="Our Special Date" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">Our Special Date</h3>
+              <p class="polaroid-text">Malam istimewa di bawah temaram cahaya lilin dan tatapan penuh cinta.</p>
+              <span class="polaroid-date">Malam Romantis</span>
+            </div>
+          </div>
+
+          <!-- Polaroid Item 7 -->
+          <div class="polaroid-card reveal-item" data-index="6" style="--rotation: -1.7deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/foto04.jpeg" alt="Silly Moments" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">Silly Moments</h3>
+              <p class="polaroid-text">Bisa menjadi diri sendiri dan tertawa lepas tanpa rasa ragu.</p>
+              <span class="polaroid-date">Tawa Lepas</span>
+            </div>
+          </div>
+
+          <!-- Polaroid Item 8 -->
+          <div class="polaroid-card reveal-item" data-index="7" style="--rotation: 1.5deg;">
+            <div class="polaroid-pin"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/foto08.jpg" alt="Stargazing Night" class="polaroid-img" loading="lazy">
+              <div class="polaroid-overlay">
+                <span class="zoom-icon">🔍 Lihat Kenangan</span>
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <h3 class="polaroid-title">Stargazing Night</h3>
+              <p class="polaroid-text">Di tengah gemuruh nya ombak, hanya kamu yang paling tenang.</p>
+              <span class="polaroid-date">Aku, kamu, dan pantai</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         6. OUR JOURNEY (Interactive Romantic Timeline)
+         ========================================================================= -->
+    <section id="journey" class="journey-section section-padding">
+      <div class="container">
+        
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle">THE CHAPTERS OF US</span>
+          <h2 class="section-title">Our Romantic <span class="gold-gradient-text">Journey</span></h2>
+          <div class="section-ornament">✦ ❦ ✦</div>
+          <p class="section-description">
+            Kisah kita adalah bukti bahwa takdir selalu punya cara paling indah untuk mempertemukan dua insan yang ditakdirkan bersama.
+          </p>
+        </div>
+
+        <!-- Vertical Timeline Tree -->
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+
+          <!-- Milestone 1: First Meeting -->
+          <div class="timeline-item reveal-item timeline-left">
+            <div class="timeline-marker">
+              <span class="marker-pulse"></span>
+              <span class="marker-icon">💌</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">Chapter 01 • Hari Pertama Bertemu</span>
+              <h3 class="timeline-title">The First Meeting</h3>
+              <p class="timeline-desc">
+                Hari di mana semesta merangkai jalan kita untuk saling bersitatap pertama kali. Sebuah sapaan sederhana yang kelak mengubah seluruh jalan hidupku menjadi penuh warna dan kehangatan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 2: First Date -->
+          <div class="timeline-item reveal-item timeline-right">
+            <div class="timeline-marker">
+              <span class="marker-pulse"></span>
+              <span class="marker-icon">🌹</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">Chapter 02 • Kencan Pertama</span>
+              <h3 class="timeline-title">Butterflies & Endless Talks</h3>
+              <p class="timeline-desc">
+                Rasa gugup yang manis dan debar jantung yang tak karuan saat duduk berhadapan denganmu. Kita tertawa, bercerita berjam-jam seolah sudah saling mengenal puluhan tahun lamanya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 3: Beautiful Memories -->
+          <div class="timeline-item reveal-item timeline-left">
+            <div class="timeline-marker">
+              <span class="marker-pulse"></span>
+              <span class="marker-icon">✈️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">Chapter 03 • Memori Indah</span>
+              <h3 class="timeline-title">Beautiful Memories</h3>
+              <p class="timeline-desc">
+                Setiap petualangan yang kita lalui bersama, tempat-tempat baru yang kita jelajahi, dan jutaan senyuman yang terabadikan dalam hati. Dunia terasa begitu ramah saat bersamamu.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 4: Special Moments -->
+          <div class="timeline-item reveal-item timeline-right">
+            <div class="timeline-marker">
+              <span class="marker-pulse"></span>
+              <span class="marker-icon">🎁</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">Chapter 04 • Momen Istimewa</span>
+              <h3 class="timeline-title">Special Moments</h3>
+              <p class="timeline-desc">
+                Bukan hanya tentang hari-hari cerah, tetapi tentang bagaimana kita selalu saling menguatkan di tengah rintangan. Terima kasih telah selalu menjadi rumah dan sandaran terhebat bagiku.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 5: Today and Forever -->
+          <div class="timeline-item reveal-item timeline-left">
+            <div class="timeline-marker">
+              <span class="marker-pulse"></span>
+              <span class="marker-icon">💍</span>
+            </div>
+            <div class="timeline-card highlight-card">
+              <span class="timeline-date">Chapter 05 • Hari Ini & Selamanya</span>
+              <h3 class="timeline-title">Today and Forever</h3>
+              <p class="timeline-desc">
+                Hari ini kita merayakan cinta kita, dan esok hingga selamanya aku berjanji untuk tetap mencintaimu dengan cara yang sama—bahkan lebih dalam dari kemarin.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         7. LOVE LETTER (Interactive Burgundy Envelope with Wax Seal)
+         ========================================================================= -->
+    <section id="letter" class="letter-section section-padding">
+      <div class="container">
+        
+        <div class="section-header text-center reveal-item">
+          <span class="section-subtitle">A CONFESSION OF ETERNAL LOVE</span>
+          <h2 class="section-title">My Secret <span class="gold-gradient-text">Love Letter</span></h2>
+          <div class="section-ornament">✦ ❦ ✦</div>
+          <p class="section-description">
+            Sebuah surat yang kutuliskan dari relung hati terdalamku, terbungkus amplop burgundy dan tersegel cinta abadi. Klik segel lilin untuk membukanya.
+          </p>
+        </div>
+
+        <div class="envelope-interactive-area reveal-item">
+          
+          <!-- Realistic Interactive Envelope Container -->
+          <div class="envelope-container" id="envelope-box">
+            
+            <!-- Envelope Back Wall -->
+            <div class="envelope-back"></div>
+
+            <!-- The Letter Paper (Rises out when opened) -->
+            <div class="letter-paper" id="letter-paper">
+              <div class="letter-inner">
+                <div class="letter-header">
+                  <span class="letter-stamp">❤️ With Love</span>
+                  <span class="letter-date" id="letter-current-date">Hari yang Istimewa</span>
+                </div>
+
+                <h3 class="letter-salutation">Untuk Sayangku yang Paling Berharga,</h3>
+
+                <!-- Typing Animation Content Area -->
+                <div class="letter-body" id="letter-body-text">
+                  <p class="letter-para p1">
+                    Jika ada satu hal yang paling aku syukuri dalam hidup ini, itu adalah hari di mana takdir mempertemukan kita berdua. Kehadiranmu bukan hanya memberi warna baru dalam duniaku, tetapi juga membuat setiap detik terasa jauh lebih bermakna.
+                  </p>
+                  <p class="letter-para p2">
+                    Terima kasih telah selalu menjadi tempat ternyaman untuk pulang, mendengarkan celotehku, memeluk saat aku lelah, dan tersenyum dengan binar mata yang selalu berhasil menenangkan hatiku. Bersamamu, aku belajar apa arti mencintai tanpa syarat dan dicintai tanpa ragu.
+                  </p>
+                  <p class="letter-para p3">
+                    Apapun yang akan terjadi di masa depan, janjiku padamu akan selalu sama: aku akan tetap memilihmu, mendampingimu dalam setiap suka dan duka, dan mencintaimu lebih dari hari kemarin. Forever isn't long enough with you.
+                  </p>
+                </div>
+
+                <div class="letter-footer">
+                  <p class="letter-closing">Dengan segenap cintaku,</p>
+                  <p class="letter-signature">Selamanya Milikmu ❤️</p>
+                </div>
+
+                <div class="letter-actions">
+                  <button type="button" class="btn-close-letter" id="btn-close-letter">
+                    <span>Lipat Kembali Surat ✉️</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Envelope Front Pockets (Triangle flaps) -->
+            <div class="envelope-pocket-left"></div>
+            <div class="envelope-pocket-right"></div>
+            <div class="envelope-pocket-bottom"></div>
+
+            <!-- Top Flap (Opens upwards) -->
+            <div class="envelope-flap" id="envelope-flap"></div>
+
+            <!-- Golden Wax Seal (Clickable trigger) -->
+            <div class="wax-seal" id="wax-seal" role="button" tabindex="0" aria-label="Buka Segel Surat">
+              <div class="seal-inner">
+                <span class="seal-icon">❦</span>
+                <span class="seal-ring"></span>
+              </div>
+              <div class="seal-prompt">
+                <span>Klik Segel 💌</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Helper indicator below envelope -->
+          <p class="envelope-hint" id="envelope-hint">Sentuh segel emas untuk membaca isi surat ✦</p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================================
+         8. FOREVER US (Romantic Grand Finale)
+         ========================================================================= -->
+    <section id="forever" class="forever-section section-padding">
+      <div class="forever-bg-radial"></div>
+
+      <div class="container text-center">
+        
+        <!-- Glowing Beating Heart SVG -->
+        <div class="forever-heart-wrap reveal-item">
+          <div class="heart-pulse-glow"></div>
+          <svg class="beating-heart-svg" viewBox="0 0 100 90" width="80" height="72" aria-hidden="true">
+            <path fill="url(#burgundyHeartGrad)" d="M50 85 C50 85 5 50 5 25 C5 10 18 2 30 2 C40 2 46 8 50 15 C54 8 60 2 70 2 C82 2 95 10 95 25 C95 50 50 85 50 85 Z"/>
+            <defs>
+              <linearGradient id="burgundyHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D6B36A"/>
+                <stop offset="50%" stop-color="#701C32"/>
+                <stop offset="100%" stop-color="#4A0718"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <span class="section-subtitle reveal-item">HAPPY 1ST ANNIVERSARY • UNTIL THE STARS BURN COLD</span>
+
+        <h2 class="forever-title reveal-item">
+          "Forever Isn't Long Enough <br>
+          <span class="gold-gradient-text italic-font">With You"</span>
+        </h2>
+
+        <!-- Special Anniversary Date Display -->
+        <div class="forever-date-card reveal-item">
+          <div class="date-badge-inner">
+            <span class="date-icon">💍</span>
+            <!-- TIPS: Ganti tanggal spesial hubungan kalian di sini -->
+            <span class="special-date-text">1st Anniversary • <strong id="special-date-display">15 November 2025</strong></span>
+            <span class="date-icon">💍</span>
+          </div>
+          <p class="date-sub">Setiap detik yang berlalu adalah bukti cinta kita yang kian tumbuh mekar.</p>
+        </div>
+
+        <!-- Forever Couple Video Frame -->
+        <div class="forever-photo-container reveal-item">
+          <div class="forever-frame">
+            <!-- TIPS: Letakkan file video kalian di assets/video/forever-us.mp4 -->
+            <video
+              class="forever-video"
+              controls
+              autoplay
+              muted
+              loop
+              playsinline
+             
+            >
+              <source src="assets/video/vidio runway01.mp4" type="video/mp4">
+              Browser Anda tidak mendukung pemutar video HTML5.
+            </video>
+            <div class="forever-frame-caption">
+              <span class="forever-quote">"Two souls with but a single thought, two hearts that beat as one."</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Virtual Hug / Love Burst Button -->
+        <div class="forever-action reveal-item">
+          <button id="btn-send-love" class="btn-love-burst" type="button">
+            <span class="burst-icon">💖</span>
+            <span class="burst-text">Kirim Cinta & Pelukan Virtual</span>
+            <span class="burst-icon">💖</span>
+          </button>
+          <p class="burst-counter" id="burst-counter-text">Telah dikirim <span id="love-click-count">0</span> pelukan cinta!</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       9. LIGHTBOX MODAL (Fullscreen View for Polaroid Memories)
+       ========================================================================= -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Tutup Tampilan">✕</button>
+      
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto Sebelumnya">
+        ‹
+      </button>
+
+      <div class="lightbox-card">
+        <div class="lightbox-img-box">
+          <img src="" alt="Memory Fullscreen" id="lightbox-img" class="lightbox-image">
+        </div>
+        <div class="lightbox-details">
+          <span class="lightbox-counter" id="lightbox-counter">Photo 1 of 8</span>
+          <h3 class="lightbox-title" id="lightbox-title">Judul Kenangan</h3>
+          <p class="lightbox-desc" id="lightbox-desc">Deskripsi kenangan manis bersama pasangan.</p>
+          <span class="lightbox-date" id="lightbox-date">Tanggal</span>
+        </div>
+      </div>
+
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto Selanjutnya">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       10. FOOTER
+       ========================================================================= -->
+  <footer class="main-footer">
+    <div class="container footer-content text-center">
+      <div class="footer-ornament">✦ &nbsp; ❦ &nbsp; ✦</div>
+      <p class="footer-title">Burgundy Romance • Our Love Story</p>
+      <p class="footer-text">
+        Dibuat dengan segenap cinta dan ketulusan, khusus dipersembahkan untukmu.
+      </p>
+      <p class="footer-copy">
+        &copy; <span id="current-year">2026</span> • Forever & Always Together.
+      </p>
+      <a href="#hero" class="back-to-top" aria-label="Kembali ke atas">
+        <span>Kembali ke Atas ↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- GSAP CDN for smooth cinematic animations (with vanilla fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
